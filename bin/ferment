@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""ferment — Fermentation Protocol CLI (simulation only).
+
+Usage:
+    ferment demo    short deterministic simulation: truth vs fresh vs
+                    fermented per entity, with maturity/spoilage
+    ferment bench   run bench/benchmark.py (table + bench/results.json)
+                    extra args are passed through, e.g.
+                    ferment bench --output /tmp/results.json
+
+Exit codes: 0 success, 2 core `ferment` package (or benchmark) missing,
+1 usage error or other failure.
+"""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+USAGE = __doc__.strip()
+
+
+def demo() -> int:
+    try:
+        from ferment import FermentationPipeline, FreshProcessor, World
+    except ImportError:
+        print("error: core `ferment` package is missing", file=sys.stderr)
+        return 2
+
+    # Contaminated, stable world: where fermentation should shine.
+    # The neglected twin shows what the same jars become unstirred.
+    ticks = 60
+    world = World(n_entities=8, drift=0.0, noise=1.0,
+                  contamination=0.2, seed=42)
+    fresh = FreshProcessor()
+    fermented = FermentationPipeline(stir_interval=10)
+    neglected = FermentationPipeline(stir_interval=None)
+    for t in range(ticks):
+        events = world.events(t)
+        fresh.ingest(events, t)
+        fermented.ingest(events, t)
+        neglected.ingest(events, t)
+        fermented.tick(t)
+        neglected.tick(t)
+
+    last = ticks - 1
+    print("Fermentation Protocol demo (simulation only, seed 42)")
+    print(f"{ticks} ticks, 8 entities, noise 1.0, 20% contamination, "
+          "no drift\n")
+    header = (f"{'entity':<10} {'truth':>8} {'fresh':>8} {'fermented':>10} "
+              f"{'maturity':>9} {'spoilage':>9} {'n':>4}")
+    print(header)
+    print("-" * len(header))
+    for entity in world.entities:
+        est = fermented.query(entity, last)
+        print(f"{entity:<10} {world.truth(entity, last):>8.2f} "
+              f"{fresh.query(entity, last):>8.2f} {est.value:>10.2f} "
+              f"{est.maturity:>9.3f} {est.spoilage:>9.3f} {est.n:>4}")
+    tended = fermented.stats(last)
+    untended = neglected.stats(last)
+    print(f"\nTended jars:    {tended['spoiled']}/{tended['jars']} spoiled, "
+          f"mean maturity {tended['mean_maturity']:.3f}, "
+          f"mean spoilage {tended['mean_spoilage']:.3f}")
+    print(f"Neglected jars: {untended['spoiled']}/{untended['jars']} spoiled, "
+          f"mean maturity {untended['mean_maturity']:.3f}, "
+          f"mean spoilage {untended['mean_spoilage']:.3f} "
+          "(never stirred: spoiled, discard and restart)")
+    print("\nFresh is the mean of the last 5 raw values; fermented is the "
+          "jar's\nrobust estimate over its whole stirred history. "
+          "Run `ferment bench`\nfor the measured trade-off, including "
+          "where fermentation loses (drift).")
+    return 0
+
+
+def bench(args: list) -> int:
+    script = REPO_ROOT / "bench" / "benchmark.py"
+    if not script.is_file():
+        print(f"error: benchmark missing at {script}", file=sys.stderr)
+        return 2
+    # Subprocess so the benchmark's own exit codes (0/2/1) pass through.
+    return subprocess.run([sys.executable, str(script), *args]).returncode
+
+
+def main(argv: list | None = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if not argv:
+        print(USAGE, file=sys.stderr)
+        return 1
+    command, rest = argv[0], argv[1:]
+    if command in ("-h", "--help", "help"):
+        print(USAGE)
+        return 0
+    if command == "demo":
+        if rest:
+            print(f"error: demo takes no arguments, got {rest}",
+                  file=sys.stderr)
+            return 1
+        return demo()
+    if command == "bench":
+        return bench(rest)
+    print(f"error: unknown command {command!r}\n\n{USAGE}", file=sys.stderr)
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

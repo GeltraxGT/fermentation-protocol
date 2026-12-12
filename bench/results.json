@@ -1,0 +1,535 @@
+{
+  "simulation": true,
+  "note": "Synthetic simulation with known ground truth; numbers are exact for these seeds/parameters, indicative only beyond them. See SPEC.md section 11.",
+  "config": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "ticks": 80,
+    "n_entities": 8,
+    "events_per_entity_per_tick": 3,
+    "noise": 1.0,
+    "stir_interval": 10,
+    "processors": {
+      "fresh": "FreshProcessor(window=5), mean of last 5 raw values",
+      "fermented": "FermentationPipeline(stir_interval=10)",
+      "neglected": "FermentationPipeline(stir_interval=None), never stirred"
+    }
+  },
+  "scenarios": {
+    "stable": {
+      "description": "No drift, no contamination: the maturity dividend.",
+      "world": {
+        "drift": 0.0,
+        "noise": 1.0,
+        "contamination": 0.0
+      },
+      "final_window_ticks": 30,
+      "final_rmse": {
+        "fresh": 0.4262,
+        "fermented": 0.0987,
+        "neglected": 0.0776
+      },
+      "final": {
+        "tick": 79,
+        "fermented_mean_maturity": 0.8893,
+        "fermented_mean_spoilage": 0.3726,
+        "fermented_spoiled_rate": 0.0,
+        "neglected_mean_spoilage": 0.9813,
+        "neglected_spoiled_rate": 1.0
+      },
+      "series": [
+        {
+          "tick": 9,
+          "rmse": {
+            "fresh": 0.43,
+            "fermented": 0.1444,
+            "neglected": 0.1444
+          },
+          "fermented_mean_maturity": 0.248,
+          "fermented_mean_spoilage": 0.3825,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.3825,
+          "neglected_spoiled_rate": 0.0
+        },
+        {
+          "tick": 19,
+          "rmse": {
+            "fresh": 0.441,
+            "fermented": 0.1067,
+            "neglected": 0.1145
+          },
+          "fermented_mean_maturity": 0.4425,
+          "fermented_mean_spoilage": 0.3847,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.6278,
+          "neglected_spoiled_rate": 0.0
+        },
+        {
+          "tick": 29,
+          "rmse": {
+            "fresh": 0.4589,
+            "fermented": 0.08,
+            "neglected": 0.0791
+          },
+          "fermented_mean_maturity": 0.5853,
+          "fermented_mean_spoilage": 0.3745,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.7722,
+          "neglected_spoiled_rate": 0.0
+        },
+        {
+          "tick": 39,
+          "rmse": {
+            "fresh": 0.4708,
+            "fermented": 0.0913,
+            "neglected": 0.0867
+          },
+          "fermented_mean_maturity": 0.6896,
+          "fermented_mean_spoilage": 0.3714,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.8631,
+          "neglected_spoiled_rate": 1.0
+        },
+        {
+          "tick": 49,
+          "rmse": {
+            "fresh": 0.4427,
+            "fermented": 0.08,
+            "neglected": 0.0769
+          },
+          "fermented_mean_maturity": 0.765,
+          "fermented_mean_spoilage": 0.3661,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.9163,
+          "neglected_spoiled_rate": 1.0
+        },
+        {
+          "tick": 59,
+          "rmse": {
+            "fresh": 0.4631,
+            "fermented": 0.0885,
+            "neglected": 0.074
+          },
+          "fermented_mean_maturity": 0.8198,
+          "fermented_mean_spoilage": 0.3666,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.9493,
+          "neglected_spoiled_rate": 1.0
+        },
+        {
+          "tick": 69,
+          "rmse": {
+            "fresh": 0.4451,
+            "fermented": 0.0983,
+            "neglected": 0.0782
+          },
+          "fermented_mean_maturity": 0.86,
+          "fermented_mean_spoilage": 0.3692,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.9692,
+          "neglected_spoiled_rate": 1.0
+        },
+        {
+          "tick": 79,
+          "rmse": {
+            "fresh": 0.412,
+            "fermented": 0.1035,
+            "neglected": 0.0809
+          },
+          "fermented_mean_maturity": 0.8893,
+          "fermented_mean_spoilage": 0.3726,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.9813,
+          "neglected_spoiled_rate": 1.0
+        }
+      ]
+    },
+    "drifting": {
+      "description": "Truth drifts 0.2/tick: a remembering jar lags.",
+      "world": {
+        "drift": 0.2,
+        "noise": 1.0,
+        "contamination": 0.0
+      },
+      "final_window_ticks": 30,
+      "final_rmse": {
+        "fresh": 0.439,
+        "fermented": 6.5359,
+        "neglected": 6.5079
+      },
+      "final": {
+        "tick": 79,
+        "fermented_mean_maturity": 0.9057,
+        "fermented_mean_spoilage": 0.3624,
+        "fermented_spoiled_rate": 0.0,
+        "neglected_mean_spoilage": 0.9807,
+        "neglected_spoiled_rate": 1.0
+      },
+      "series": [
+        {
+          "tick": 9,
+          "rmse": {
+            "fresh": 0.4474,
+            "fermented": 0.9101,
+            "neglected": 0.9101
+          },
+          "fermented_mean_maturity": 0.248,
+          "fermented_mean_spoilage": 0.3884,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.3884,
+          "neglected_spoiled_rate": 0.0
+        },
+        {
+          "tick": 19,
+          "rmse": {
+            "fresh": 0.4369,
+            "fermented": 1.9149,
+            "neglected": 1.9109
+          },
+          "fermented_mean_maturity": 0.4425,
+          "fermented_mean_spoilage": 0.3796,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.6237,
+          "neglected_spoiled_rate": 0.0
+        },
+        {
+          "tick": 29,
+          "rmse": {
+            "fresh": 0.4298,
+            "fermented": 2.9013,
+            "neglected": 2.8837
+          },
+          "fermented_mean_maturity": 0.5862,
+          "fermented_mean_spoilage": 0.3653,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.7667,
+          "neglected_spoiled_rate": 0.0
+        },
+        {
+          "tick": 39,
+          "rmse": {
+            "fresh": 0.4599,
+            "fermented": 3.9017,
+            "neglected": 3.8918
+          },
+          "fermented_mean_maturity": 0.6927,
+          "fermented_mean_spoilage": 0.3624,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.8577,
+          "neglected_spoiled_rate": 1.0
+        },
+        {
+          "tick": 49,
+          "rmse": {
+            "fresh": 0.4603,
+            "fermented": 4.8979,
+            "neglected": 4.8831
+          },
+          "fermented_mean_maturity": 0.772,
+          "fermented_mean_spoilage": 0.3624,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.9137,
+          "neglected_spoiled_rate": 1.0
+        },
+        {
+          "tick": 59,
+          "rmse": {
+            "fresh": 0.4681,
+            "fermented": 5.8895,
+            "neglected": 5.8905
+          },
+          "fermented_mean_maturity": 0.8308,
+          "fermented_mean_spoilage": 0.3624,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.9477,
+          "neglected_spoiled_rate": 1.0
+        },
+        {
+          "tick": 69,
+          "rmse": {
+            "fresh": 0.4288,
+            "fermented": 6.9203,
+            "neglected": 6.9041
+          },
+          "fermented_mean_maturity": 0.8739,
+          "fermented_mean_spoilage": 0.3624,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.9683,
+          "neglected_spoiled_rate": 1.0
+        },
+        {
+          "tick": 79,
+          "rmse": {
+            "fresh": 0.4319,
+            "fermented": 8.0019,
+            "neglected": 7.9396
+          },
+          "fermented_mean_maturity": 0.9057,
+          "fermented_mean_spoilage": 0.3624,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.9807,
+          "neglected_spoiled_rate": 1.0
+        }
+      ]
+    },
+    "contaminated": {
+      "description": "20% of events carry large offsets.",
+      "world": {
+        "drift": 0.0,
+        "noise": 1.0,
+        "contamination": 0.2
+      },
+      "final_window_ticks": 30,
+      "final_rmse": {
+        "fresh": 2.9785,
+        "fermented": 0.1085,
+        "neglected": 0.0807
+      },
+      "final": {
+        "tick": 79,
+        "fermented_mean_maturity": 0.8727,
+        "fermented_mean_spoilage": 0.4102,
+        "fermented_spoiled_rate": 0.0,
+        "neglected_mean_spoilage": 0.9873,
+        "neglected_spoiled_rate": 1.0
+      },
+      "series": [
+        {
+          "tick": 9,
+          "rmse": {
+            "fresh": 2.7323,
+            "fermented": 0.2046,
+            "neglected": 0.2046
+          },
+          "fermented_mean_maturity": 0.248,
+          "fermented_mean_spoilage": 0.5556,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.5556,
+          "neglected_spoiled_rate": 0.0
+        },
+        {
+          "tick": 19,
+          "rmse": {
+            "fresh": 2.6807,
+            "fermented": 0.1464,
+            "neglected": 0.1483
+          },
+          "fermented_mean_maturity": 0.4259,
+          "fermented_mean_spoilage": 0.4899,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.7389,
+          "neglected_spoiled_rate": 0.0
+        },
+        {
+          "tick": 29,
+          "rmse": {
+            "fresh": 1.7283,
+            "fermented": 0.1455,
+            "neglected": 0.136
+          },
+          "fermented_mean_maturity": 0.5595,
+          "fermented_mean_spoilage": 0.4501,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.8422,
+          "neglected_spoiled_rate": 1.0
+        },
+        {
+          "tick": 39,
+          "rmse": {
+            "fresh": 3.1429,
+            "fermented": 0.1296,
+            "neglected": 0.1127
+          },
+          "fermented_mean_maturity": 0.6625,
+          "fermented_mean_spoilage": 0.4353,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.9048,
+          "neglected_spoiled_rate": 1.0
+        },
+        {
+          "tick": 49,
+          "rmse": {
+            "fresh": 1.902,
+            "fermented": 0.1052,
+            "neglected": 0.0855
+          },
+          "fermented_mean_maturity": 0.7393,
+          "fermented_mean_spoilage": 0.4226,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.9423,
+          "neglected_spoiled_rate": 1.0
+        },
+        {
+          "tick": 59,
+          "rmse": {
+            "fresh": 3.2854,
+            "fermented": 0.0913,
+            "neglected": 0.0784
+          },
+          "fermented_mean_maturity": 0.7973,
+          "fermented_mean_spoilage": 0.4153,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.9653,
+          "neglected_spoiled_rate": 1.0
+        },
+        {
+          "tick": 69,
+          "rmse": {
+            "fresh": 2.6863,
+            "fermented": 0.1139,
+            "neglected": 0.0786
+          },
+          "fermented_mean_maturity": 0.8405,
+          "fermented_mean_spoilage": 0.4071,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.9789,
+          "neglected_spoiled_rate": 1.0
+        },
+        {
+          "tick": 79,
+          "rmse": {
+            "fresh": 3.4252,
+            "fermented": 0.1061,
+            "neglected": 0.074
+          },
+          "fermented_mean_maturity": 0.8727,
+          "fermented_mean_spoilage": 0.4102,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.9873,
+          "neglected_spoiled_rate": 1.0
+        }
+      ]
+    },
+    "neglected": {
+      "description": "10% contamination; tended vs never-stirred jars.",
+      "world": {
+        "drift": 0.0,
+        "noise": 1.0,
+        "contamination": 0.1
+      },
+      "final_window_ticks": 30,
+      "final_rmse": {
+        "fresh": 2.0758,
+        "fermented": 0.1066,
+        "neglected": 0.0866
+      },
+      "final": {
+        "tick": 79,
+        "fermented_mean_maturity": 0.8811,
+        "fermented_mean_spoilage": 0.3907,
+        "fermented_spoiled_rate": 0.0,
+        "neglected_mean_spoilage": 0.9845,
+        "neglected_spoiled_rate": 1.0
+      },
+      "series": [
+        {
+          "tick": 9,
+          "rmse": {
+            "fresh": 1.8133,
+            "fermented": 0.2364,
+            "neglected": 0.2364
+          },
+          "fermented_mean_maturity": 0.248,
+          "fermented_mean_spoilage": 0.4928,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.4928,
+          "neglected_spoiled_rate": 0.0
+        },
+        {
+          "tick": 19,
+          "rmse": {
+            "fresh": 1.9619,
+            "fermented": 0.175,
+            "neglected": 0.1657
+          },
+          "fermented_mean_maturity": 0.4323,
+          "fermented_mean_spoilage": 0.4408,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.6938,
+          "neglected_spoiled_rate": 0.0
+        },
+        {
+          "tick": 29,
+          "rmse": {
+            "fresh": 2.4845,
+            "fermented": 0.1119,
+            "neglected": 0.1127
+          },
+          "fermented_mean_maturity": 0.5711,
+          "fermented_mean_spoilage": 0.4134,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.8146,
+          "neglected_spoiled_rate": 0.9583
+        },
+        {
+          "tick": 39,
+          "rmse": {
+            "fresh": 1.9384,
+            "fermented": 0.0963,
+            "neglected": 0.0949
+          },
+          "fermented_mean_maturity": 0.6754,
+          "fermented_mean_spoilage": 0.3967,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.8865,
+          "neglected_spoiled_rate": 1.0
+        },
+        {
+          "tick": 49,
+          "rmse": {
+            "fresh": 3.0084,
+            "fermented": 0.1041,
+            "neglected": 0.0921
+          },
+          "fermented_mean_maturity": 0.7522,
+          "fermented_mean_spoilage": 0.3943,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.931,
+          "neglected_spoiled_rate": 1.0
+        },
+        {
+          "tick": 59,
+          "rmse": {
+            "fresh": 1.7834,
+            "fermented": 0.1027,
+            "neglected": 0.0884
+          },
+          "fermented_mean_maturity": 0.8083,
+          "fermented_mean_spoilage": 0.385,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.9582,
+          "neglected_spoiled_rate": 1.0
+        },
+        {
+          "tick": 69,
+          "rmse": {
+            "fresh": 1.7344,
+            "fermented": 0.1032,
+            "neglected": 0.0857
+          },
+          "fermented_mean_maturity": 0.8499,
+          "fermented_mean_spoilage": 0.3838,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.9745,
+          "neglected_spoiled_rate": 1.0
+        },
+        {
+          "tick": 79,
+          "rmse": {
+            "fresh": 1.3798,
+            "fermented": 0.1009,
+            "neglected": 0.0801
+          },
+          "fermented_mean_maturity": 0.8811,
+          "fermented_mean_spoilage": 0.3907,
+          "fermented_spoiled_rate": 0.0,
+          "neglected_mean_spoilage": 0.9845,
+          "neglected_spoiled_rate": 1.0
+        }
+      ]
+    }
+  }
+}
